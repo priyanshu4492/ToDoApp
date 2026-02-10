@@ -9,29 +9,34 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> {
+  //list of todo tasks
+  List toDoList = [
+    ["Make toturial", false],
+    ["Do Exercise", false],
+  ];
+
+  //check box taped
+  void checkBoxChanged (bool? value,int index){
+    setState(() {
+      toDoList[index][1] = !toDoList[index][1];
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color.fromARGB(255, 253, 250, 76),
+      backgroundColor: const Color.fromARGB(255, 241, 236, 136),
       appBar: AppBar(
         title: Center(child: Text('TO DO')),
-        backgroundColor: const Color.fromARGB(255, 242, 236, 73),
+        backgroundColor: Colors.yellow,
         elevation: 0,
       ),
 
-      body: ListView(
-        children: [
-          ToDoTile(),
-          ToDoTile(),
-          ToDoTile(),
-          ToDoTile(),
-          ToDoTile(),
-          ToDoTile(),
-          ToDoTile(),
-          ToDoTile(),
-          ToDoTile(),
-          ToDoTile(),
-        ],
+      body: ListView.builder(
+        itemCount: toDoList.length,
+        itemBuilder: (context, index) {
+          return ToDoTile(taskName: toDoList[index][0], taskCompleted: toDoList[index][1], onChanged: (value) => checkBoxChanged(value,index));
+        },
       ),
     );
   }
