@@ -1,3 +1,4 @@
+import 'package:final_todoapp/pages/util/dialog_box.dart';
 import 'package:final_todoapp/pages/util/todo_tiles.dart';
 import 'package:flutter/material.dart';
 
@@ -16,10 +17,21 @@ class _HomePageState extends State<HomePage> {
   ];
 
   //check box taped
-  void checkBoxChanged (bool? value,int index){
+  void checkBoxChanged(bool? value, int index) {
     setState(() {
       toDoList[index][1] = !toDoList[index][1];
     });
+  }
+  //create a new task
+  void createNewTask (){
+    showDialog(
+      context: context,
+      builder: (context){
+        return DialogBox()
+
+        ;
+      }
+      );
   }
 
   @override
@@ -31,11 +43,20 @@ class _HomePageState extends State<HomePage> {
         backgroundColor: Colors.yellow,
         elevation: 0,
       ),
-
+      floatingActionButton: FloatingActionButton(
+        
+        onPressed: createNewTask,
+        child: Icon(Icons.add),
+        
+        ),
       body: ListView.builder(
         itemCount: toDoList.length,
         itemBuilder: (context, index) {
-          return ToDoTile(taskName: toDoList[index][0], taskCompleted: toDoList[index][1], onChanged: (value) => checkBoxChanged(value,index));
+          return ToDoTile(
+            taskName: toDoList[index][0],
+            taskCompleted: toDoList[index][1],
+            onChanged: (value) => checkBoxChanged(value, index),
+          );
         },
       ),
     );
