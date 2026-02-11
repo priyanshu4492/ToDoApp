@@ -2,7 +2,15 @@ import 'package:final_todoapp/pages/util/mybuttons.dart';
 import 'package:flutter/material.dart';
 
 class DialogBox extends StatelessWidget {
-  const DialogBox({super.key});
+  final controller;
+  VoidCallback onSave;
+  VoidCallback onCancel;
+  DialogBox({
+    super.key,
+    required this.controller,
+    required this.onSave,
+    required this.onCancel,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -10,13 +18,13 @@ class DialogBox extends StatelessWidget {
       backgroundColor: Colors.yellow,
       content: Container(
         height: 150,
-        
-        
+
         child: Column(
           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
           children: [
             //get user input
             TextField(
+              controller: controller,
               decoration: InputDecoration(
                 // border: OutlineInputBorder(),
                 hintText: "Add A New Task ",
@@ -28,10 +36,10 @@ class DialogBox extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.end,
               children: [
                 //save button
-                MyButton(text: "save", onpressed: () {}),
+                MyButton(text: "save", onpressed:onSave ),
                 const SizedBox(width: 4),
                 //cancel button
-                MyButton(text: "save", onpressed: () {}),
+                MyButton(text: "save", onpressed: onCancel),
               ],
             ),
           ],
