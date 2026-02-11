@@ -22,16 +22,15 @@ class _HomePageState extends State<HomePage> {
       toDoList[index][1] = !toDoList[index][1];
     });
   }
+
   //create a new task
-  void createNewTask (){
+  void createNewTask() {
     showDialog(
       context: context,
-      builder: (context){
-        return DialogBox()
-
-        ;
-      }
-      );
+      builder: (context) {
+        return DialogBox();
+      },
+    );
   }
 
   @override
@@ -44,11 +43,9 @@ class _HomePageState extends State<HomePage> {
         elevation: 0,
       ),
       floatingActionButton: FloatingActionButton(
-        
         onPressed: createNewTask,
         child: Icon(Icons.add),
-        
-        ),
+      ),
       body: ListView.builder(
         itemCount: toDoList.length,
         itemBuilder: (context, index) {
