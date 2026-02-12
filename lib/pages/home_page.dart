@@ -10,9 +10,8 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> {
-
   //text controller
-  final _controller = TextEditingController(); 
+  final _controller = TextEditingController();
   //list of todo tasks
   List toDoList = [
     ["Make toturial", false],
@@ -25,10 +24,11 @@ class _HomePageState extends State<HomePage> {
       toDoList[index][1] = !toDoList[index][1];
     });
   }
+
   //save new task
-  void saveNewTask(){
+  void saveNewTask() {
     setState(() {
-      toDoList.add([_controller.text,false]) ;
+      toDoList.add([_controller.text, false]);
       _controller.clear();
     });
     Navigator.of(context).pop();
@@ -40,13 +40,19 @@ class _HomePageState extends State<HomePage> {
       context: context,
       builder: (context) {
         return DialogBox(
-
           controller: _controller,
           onSave: saveNewTask,
-          onCancel: ()=> Navigator.of(context).pop(),
+          onCancel: () => Navigator.of(context).pop(),
         );
       },
     );
+  }
+
+  //delete task
+  void deleteTask(int index) {
+    setState(() {
+      toDoList.removeAt(index);
+    });
   }
 
   @override
@@ -69,6 +75,7 @@ class _HomePageState extends State<HomePage> {
             taskName: toDoList[index][0],
             taskCompleted: toDoList[index][1],
             onChanged: (value) => checkBoxChanged(value, index),
+            deleteFunction: (context) => deleteTask,
           );
         },
       ),

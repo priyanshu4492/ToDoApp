@@ -36,7 +36,7 @@ class DialogBox extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.end,
               children: [
                 //save button
-                MyButton(text: "save", onpressed:onSave ),
+                MyButton(text: "save", onpressed: onSave),
                 const SizedBox(width: 4),
                 //cancel button
                 MyButton(text: "save", onpressed: onCancel),
