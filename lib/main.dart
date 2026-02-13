@@ -1,7 +1,13 @@
 import 'package:final_todoapp/pages/home_page.dart';
 import 'package:flutter/material.dart';
+import 'package:hive_flutter/hive_flutter.dart';
 
-void main() {
+void main() async {
+  //init the hive
+  await Hive.initFlutter();
+  //open a box
+  var box = await Hive.openBox('mybox');
+
   runApp(MyApp());
 }
 
@@ -13,7 +19,7 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       home: HomePage(),
-      theme: ThemeData(primarySwatch: Colors.yellow),
+      theme: ThemeData(primarySwatch: Colors.lightBlue),
     );
   }
 }

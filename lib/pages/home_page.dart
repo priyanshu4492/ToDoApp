@@ -1,6 +1,8 @@
+import 'package:final_todoapp/data/database.dart';
 import 'package:final_todoapp/pages/util/dialog_box.dart';
 import 'package:final_todoapp/pages/util/todo_tiles.dart';
 import 'package:flutter/material.dart';
+import 'package:hive_flutter/hive_flutter.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
@@ -10,28 +12,41 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> {
+  //refrence the hive box
+  final _myBox = Hive.box("mybox");
+  ToDoDataBase db = ToDoDataBase();
+  @override
+  void initState() {
+    //if this is the first time ever opening the app then create default data
+    if (_myBox.get("TODOLIST") == null) {
+      db.createInitialData();
+    } else {
+      //there already exist data
+      db.loadData();
+    }
+
+    super.initState();
+  }
+
   //text controller
   final _controller = TextEditingController();
-  //list of todo tasks
-  List toDoList = [
-    ["Make toturial", false],
-    ["Do Exercise", false],
-  ];
 
   //check box taped
   void checkBoxChanged(bool? value, int index) {
     setState(() {
-      toDoList[index][1] = !toDoList[index][1];
+      db.toDoList[index][1] = !db.toDoList[index][1];
+      db.updateDataBase();
     });
   }
 
   //save new task
   void saveNewTask() {
     setState(() {
-      toDoList.add([_controller.text, false]);
+      db.toDoList.add([_controller.text, false]);
       _controller.clear();
     });
     Navigator.of(context).pop();
+    db.updateDataBase();
   }
 
   //create a new task
@@ -51,31 +66,33 @@ class _HomePageState extends State<HomePage> {
   //delete task
   void deleteTask(int index) {
     setState(() {
-      toDoList.removeAt(index);
+      db.toDoList.removeAt(index);
+      db.updateDataBase();
     });
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color.fromARGB(255, 241, 236, 136),
+      backgroundColor: const Color.fromARGB(255, 95, 222, 190),
       appBar: AppBar(
-        title: Center(child: Text('TO DO')),
-        backgroundColor: Colors.yellow,
+        title: Center(child: Text('ACTIVITY',style: TextStyle(color: const Color.fromARGB(255, 32, 117, 114)),)),
+        backgroundColor: const Color.fromARGB(255, 96, 243, 223),
         elevation: 0,
       ),
       floatingActionButton: FloatingActionButton(
         onPressed: createNewTask,
         child: Icon(Icons.add),
+        backgroundColor: const Color.fromARGB(255, 7, 255, 214),
       ),
       body: ListView.builder(
-        itemCount: toDoList.length,
+        itemCount: db.toDoList.length,
         itemBuilder: (context, index) {
           return ToDoTile(
-            taskName: toDoList[index][0],
-            taskCompleted: toDoList[index][1],
+            taskName: db.toDoList[index][0],
+            taskCompleted: db.toDoList[index][1],
             onChanged: (value) => checkBoxChanged(value, index),
-            deleteFunction: (context) => deleteTask,
+            deleteFunction: (context) => deleteTask(index),
           );
         },
       ),

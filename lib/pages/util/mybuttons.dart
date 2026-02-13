@@ -10,7 +10,7 @@ class MyButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialButton(
       onPressed: onpressed,
-      color: Theme.of(context).primaryColor,
+      color: const Color.fromARGB(255, 48, 241, 251),
       child: Text(text),
     );
   }

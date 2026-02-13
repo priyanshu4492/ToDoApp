@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_slidable/flutter_slidable.dart';
+import 'package:google_fonts/google_fonts.dart';
+
 
 class ToDoTile extends StatelessWidget {
   final String taskName;
@@ -26,7 +28,7 @@ class ToDoTile extends StatelessWidget {
             SlidableAction(
               onPressed: deleteFunction,
               icon: Icons.delete,
-              backgroundColor: Colors.red,
+              backgroundColor: const Color.fromARGB(255, 31, 124, 141),
               borderRadius: BorderRadius.circular(12),
             ),
           ],
@@ -35,7 +37,7 @@ class ToDoTile extends StatelessWidget {
           padding: EdgeInsets.all(24),
 
           decoration: BoxDecoration(
-            color: Colors.yellow,
+            color: const Color.fromARGB(255, 59, 239, 255),
             borderRadius: BorderRadius.circular(12),
           ),
           child: Row(
@@ -49,10 +51,12 @@ class ToDoTile extends StatelessWidget {
               //task name
               Text(
                 taskName,
+                
                 style: TextStyle(
                   decoration: taskCompleted
                       ? TextDecoration.lineThrough
                       : TextDecoration.none,
+                    
                 ),
               ),
             ],

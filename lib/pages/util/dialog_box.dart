@@ -15,7 +15,7 @@ class DialogBox extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
-      backgroundColor: Colors.yellow,
+      backgroundColor: const Color.fromARGB(255, 108, 247, 210),
       content: Container(
         height: 150,
 
@@ -37,9 +37,9 @@ class DialogBox extends StatelessWidget {
               children: [
                 //save button
                 MyButton(text: "save", onpressed: onSave),
-                const SizedBox(width: 4),
+                const SizedBox(width: 8),
                 //cancel button
-                MyButton(text: "save", onpressed: onCancel),
+                MyButton(text: "cancel", onpressed: onCancel),
               ],
             ),
           ],
